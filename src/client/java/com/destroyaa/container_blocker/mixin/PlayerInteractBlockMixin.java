@@ -3,7 +3,6 @@ package com.destroyaa.container_blocker.mixin;
 import com.destroyaa.container_blocker.config.BlockedItemsConfig;
 import net.minecraft.block.Block;
 import net.minecraft.block.DecoratedPotBlock;
-import net.minecraft.block.ShelfBlock;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.network.ClientPlayerInteractionManager;
@@ -35,8 +34,8 @@ public abstract class PlayerInteractBlockMixin {
         if (BlockedItemsConfig.isBlocked(heldStack.getItem())) {
             Block block = MinecraftClient.getInstance().world.getBlockState(hitResult.getBlockPos()).getBlock();
             
-            // Prevent interaction with pots and shelves
-            if (block instanceof DecoratedPotBlock || block instanceof ShelfBlock) {
+            // Prevent interaction with pots and shelves. removed shelf reference for 1.21.1.
+            if (block instanceof DecoratedPotBlock) {
                 cir.setReturnValue(ActionResult.FAIL);
             }
         }

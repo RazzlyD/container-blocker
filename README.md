@@ -2,6 +2,10 @@
 
 A lightweight Minecraft Fabric mod that prevents configured items from being placed into containers. By default, it blocks the Ender Dragon Egg, but can be configured to block any item.
 
+## Unofficial Backport for 1.21.1
+
+Updated yarn mappings and dependencies specifically for 1.21.1, and removed integration for shelves. Everything else was left as is. Backport by RazzlyD.
+
 ## Features
 
 - **Configurable blocked items**: Customize which items cannot enter containers via `config/blocked_items.json`
@@ -42,7 +46,7 @@ When any of these methods attempt to move a blocked item into a container, the a
 
 - **Platform**: Fabric
 - **Language**: Java
-- **Minecraft Version**: 1.21.10 and higher
+- **Minecraft Version**: 1.21.1
 - **Implementation**: Uses Mixin injection to modify vanilla behavior
 
 ## Installation
@@ -52,7 +56,7 @@ When any of these methods attempt to move a blocked item into a container, the a
 3. Launch Minecraft
 4. Edit `config/blocked_items.json` to configure blocked items (optional)
 
-**Note**: This mod requires installation on **both client and server** for full functionality. The shelf/pot blocking features require the client-side component.
+**Note**: This mod requires installation on **both client and server** for full functionality. The pot blocking features require the client-side component.
 
 ## Building from Source
 
